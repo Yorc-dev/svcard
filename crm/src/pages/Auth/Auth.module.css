@@ -1,0 +1,31 @@
+.authPage :global(.form-control):focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
+.authPage :global(.form-control):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
+.authPage :global(.form-control) {
+  border-color: #dee2e6 !important;
+}
+
+.authPage :global(.form-control):hover {
+  border-color: #dee2e6 !important;
+}
+
+.authPage :global(.form-check-input):focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
+.authPage :global(textarea.form-control):focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}

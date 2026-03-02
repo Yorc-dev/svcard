@@ -1,0 +1,48 @@
+{
+  "themeLight": "Жаркын",
+  "themeDark": "Караңгы",
+  "themeAuto": "Авто",
+  "loginAuthorization": "Кирүү / Авторизация",
+  "logout": "Чыгуу",
+  "account": "Аккаунт",
+  "settings": "Жөндөөлөр",
+  "show": "Көрсөтүү",
+  "hide": "Жашыруу",
+  "auth": {
+    "backToHome": "Башкы бетке",
+    "login": {
+      "title": "Кирүү",
+      "subtitle": "Аккаунтуңузга кириңиз",
+      "username": "Колдонуучу аты",
+      "password": "Пароль",
+      "submit": "Кирүү",
+      "forgot": "Паролду унуттуңузбу?",
+      "signupTitle": "Катталуу",
+      "signupText": "Системага кирүү үчүн аккаунт түзүңүз.",
+      "signupButton": "Катталуу",
+      "emptyFields": "Бардык талааларды толтуруңуз",
+      "error": "Кирүү катасы. Маалыматтарыңызды текшерип, кайра аракет кылыңыз.",
+      "loading": "Жүктөлүүдө..."
+    },
+    "register": {
+      "title": "Катталуу",
+      "subtitle": "Аккаунт түзүңүз",
+      "username": "Колдонуучу аты",
+      "email": "Email",
+      "password": "Пароль",
+      "repeatPassword": "Паролду кайталаңыз",
+      "passwordsMismatch": "Паролдор туура келбейт",
+      "submit": "Аккаунт түзүү",
+      "toLogin": "Аккаунтуңуз барбы? Кирүү"
+    }
+  },
+  "nav": {
+    "applications": "Өтүнүмдөр"
+  },
+  "firstName": "Төрүт аты",
+  "lastName": "Фамилия",
+  "organizationName": "Уюштуу аты",
+  "phoneNumber": "Телефон номери",
+  "error": "Маалымат жүктөлбөдү",
+  "noData": "Маалымат жок"
+}

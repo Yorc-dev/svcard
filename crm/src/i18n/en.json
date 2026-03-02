@@ -1,0 +1,48 @@
+{
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeAuto": "Auto",
+  "loginAuthorization": "Login / Authorization",
+  "logout": "Logout",
+  "account": "Account",
+  "settings": "Settings",
+  "show": "Show",
+  "hide": "Hide",
+  "auth": {
+    "backToHome": "Back to home",
+    "login": {
+      "title": "Login",
+      "subtitle": "Sign in to your account",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Login",
+      "forgot": "Forgot password?",
+      "signupTitle": "Sign up",
+      "signupText": "Create an account to access the system.",
+      "signupButton": "Register now",
+      "emptyFields": "Please fill in all fields",
+      "error": "Login failed. Please check your credentials and try again.",
+      "loading": "Loading..."
+    },
+    "register": {
+      "title": "Register",
+      "subtitle": "Create your account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "repeatPassword": "Repeat password",
+      "passwordsMismatch": "Passwords do not match",
+      "submit": "Create account",
+      "toLogin": "Already have an account? Log in"
+    }
+  },
+  "nav": {
+    "applications": "Applications"
+  },
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "organizationName": "Organization Name",
+  "phoneNumber": "Phone Number",
+  "error": "Error loading data",
+  "noData": "No data available"
+}

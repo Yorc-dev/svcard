@@ -1,0 +1,48 @@
+{
+  "themeLight": "Светлая",
+  "themeDark": "Темная",
+  "themeAuto": "Авто",
+  "loginAuthorization": "Вход / Авторизация",
+  "logout": "Выход",
+  "account": "Аккаунт",
+  "settings": "Настройки",
+  "show": "Показать",
+  "hide": "Скрыть",
+  "auth": {
+    "backToHome": "На главную",
+    "login": {
+      "title": "Вход",
+      "subtitle": "Войдите в свой аккаунт",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "submit": "Войти",
+      "forgot": "Забыли пароль?",
+      "signupTitle": "Регистрация",
+      "signupText": "Создайте аккаунт и получите доступ к системе.",
+      "signupButton": "Зарегистрироваться",
+      "emptyFields": "Пожалуйста, заполните все поля",
+      "error": "Ошибка входа. Проверьте свои данные и попробуйте снова.",
+      "loading": "Загрузка..."
+    },
+    "register": {
+      "title": "Регистрация",
+      "subtitle": "Создайте свой аккаунт",
+      "username": "Имя пользователя",
+      "email": "Email",
+      "password": "Пароль",
+      "repeatPassword": "Повторите пароль",
+      "passwordsMismatch": "Пароли не совпадают",
+      "submit": "Создать аккаунт",
+      "toLogin": "Уже есть аккаунт? Войти"
+    }
+  },
+  "nav": {
+    "applications": "Заявки"
+  },
+  "firstName": "Имя",
+  "lastName": "Фамилия",
+  "organizationName": "Название организации",
+  "phoneNumber": "Номер телефона",
+  "error": "Ошибка при загрузке данных",
+  "noData": "Данные не найдены"
+}
