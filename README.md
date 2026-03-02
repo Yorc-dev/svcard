@@ -1,8 +1,88 @@
 # Petrol
 
-
-
 ## Getting started
+
+### Backend
+
+The backend is a FastAPI application using async SQLAlchemy with PostgreSQL.
+
+#### Running the backend
+
+1. Copy `backend/.env.example` to `backend/.env` and fill in the required values (see below).
+2. Start with Docker Compose (recommended):
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+Or run locally:
+
+```bash
+cd backend
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+#### Environment variables
+
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | Async PostgreSQL URL, e.g. `postgresql+asyncpg://user:pass@localhost/db` |
+| `SECRET_KEY` | Secret key for JWT signing |
+| `ADMIN_SECRET_KEY` | Secret key for admin session cookies (optional; defaults to `SECRET_KEY` if not set) |
+| `CORS_ORIGINS` | Comma-separated list of allowed CORS origins |
+
+### Admin UI
+
+The admin panel is accessible at `/admin` and is powered by [SQLAdmin](https://aminalaee.dev/sqladmin/).
+
+#### Accessing the admin
+
+Navigate to `http://localhost:8000/admin` in your browser. You will be redirected to the login page.
+
+Log in with the **email** and **password** of an admin user (a user whose `role` is `ADMIN`).
+
+#### Creating the first admin user
+
+Since there is no admin user by default, you need to create one manually. Run the following script from the `backend/` directory (with the virtual environment active and `.env` configured):
+
+```python
+import asyncio
+from app.core.db import AsyncSessionLocal
+from app.models.users import Users
+from app.utils.jwt import hash_password
+from app.utils.choices import RoleChoices
+
+async def create_admin():
+    async with AsyncSessionLocal() as session:
+        admin = Users(
+            full_name="Admin",
+            email="admin@example.com",
+            password=hash_password("changeme"),
+            role=RoleChoices.ADMIN,
+            is_active=True,
+        )
+        session.add(admin)
+        await session.commit()
+        print("Admin user created:", admin.email)
+
+asyncio.run(create_admin())
+```
+
+> **Important:** Change the email and password before running in production.
+
+#### How admin auth works
+
+- The admin UI uses **cookie/session-based authentication** (via `itsdangerous` signed session cookies, managed automatically by SQLAdmin's `SessionMiddleware`), separate from the JWT tokens used by the REST API.
+- On login, credentials are verified against the `users` table using the same Argon2 password hashing as the API.
+- Only users with `role = ADMIN` can log in to the admin panel.
+- The session secret is derived from the `ADMIN_SECRET_KEY` environment variable (falls back to `SECRET_KEY` if not set). Set a dedicated `ADMIN_SECRET_KEY` in production.
+- The admin panel registers the following models: **Users**, **Application**.
+
+---
+
+## GitLab quick start
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
