@@ -6,18 +6,19 @@ from app.repositories.users import UserRepository
 from app.utils.jwt import hash_password, verify_password, create_access_token
 from app.utils.email import send_activation_email
 from app.models.users import Users
+from app.utils.i18n import t, DEFAULT_LOCALE
 
 class UserService:
 
     def __init__(self, repository: UserRepository):
         self.repository = repository
 
-    async def register(self, full_name: str, email: str, password: str, tin: str):
+    async def register(self, full_name: str, email: str, password: str, tin: str, locale: str = DEFAULT_LOCALE):
         existing_user = await self.repository.get_by_email(email)
         if existing_user:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User already exists"
+                detail=t("user_already_exists", locale)
             )
 
         hashed = hash_password(password)
@@ -29,12 +30,12 @@ class UserService:
     async def confirm_user(self, activation_code: str) -> bool:
         return await self.repository.activate_user(activation_code)
 
-    async def login(self, email: str, password: str):
+    async def login(self, email: str, password: str, locale: str = DEFAULT_LOCALE):
         user = await self.repository.get_by_email(email)
         if not user or not verify_password(password, user.password):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid credentials"
+                detail=t("invalid_credentials", locale)
             )
 
         token = create_access_token({"sub": user.email})
