@@ -33,6 +33,47 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 | `ADMIN_SECRET_KEY` | Secret key for admin session cookies (optional; defaults to `SECRET_KEY` if not set) |
 | `CORS_ORIGINS` | Comma-separated list of allowed CORS origins |
 
+### Internationalisation (i18n)
+
+The backend supports **Kyrgyz (`ky`)**, **Russian (`ru`)**, and **English (`en`)** for all human-facing error and response messages.
+
+#### Locale selection — priority order
+
+1. **Query parameter** `?lang=<code>` — highest priority.
+2. **`Accept-Language` HTTP header** — first matching supported language code is used.
+3. **Fallback** — `ru` (Russian) is used when no supported language is detected.
+
+#### Examples
+
+```bash
+# English via query param
+curl 'http://localhost:8000/users/login?lang=en' -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"email":"x@x.com","password":"wrong"}'
+# → {"detail": "Invalid credentials"}
+
+# Kyrgyz via query param
+curl "http://localhost:8000/users/login?lang=ky" -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"email":"x@x.com","password":"wrong"}'
+# → {"detail": "Жараксыз аныктыгын текшерүү маалыматтары"}
+
+# Russian via Accept-Language header (also the default fallback)
+curl http://localhost:8000/users/login -X POST \
+  -H "Content-Type: application/json" \
+  -H "Accept-Language: ru" \
+  -d '{"email":"x@x.com","password":"wrong"}'
+# → {"detail": "Неверные учётные данные"}
+
+# English via Accept-Language header
+curl http://localhost:8000/users/me \
+  -H "Authorization: Bearer invalid_token" \
+  -H "Accept-Language: en"
+# → {"detail": "Invalid token"}
+```
+
+Supported `lang` values: `en`, `ru`, `ky`.  Any unsupported value falls back to `ru`.
+
 ### Admin UI
 
 The admin panel is accessible at `/admin` and is powered by [SQLAdmin](https://aminalaee.dev/sqladmin/).

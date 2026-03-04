@@ -8,7 +8,30 @@ from app.models.applications import Application
 from app.repositories.users import UserRepository
 from app.utils.choices import RoleChoices
 from app.utils.jwt import verify_password
+from app.utils.i18n import get_locale, t
 from decouple import config
+
+# Translated admin model labels keyed by locale
+_ADMIN_LABELS: dict[str, dict[str, str]] = {
+    "en": {
+        "user_name": "User",
+        "user_name_plural": "Users",
+        "application_name": "Application",
+        "application_name_plural": "Applications",
+    },
+    "ru": {
+        "user_name": "Пользователь",
+        "user_name_plural": "Пользователи",
+        "application_name": "Заявка",
+        "application_name_plural": "Заявки",
+    },
+    "ky": {
+        "user_name": "Колдонуучу",
+        "user_name_plural": "Колдонуучулар",
+        "application_name": "Арыз",
+        "application_name_plural": "Арыздар",
+    },
+}
 
 
 class AdminAuth(AuthenticationBackend):
